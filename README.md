@@ -1,8 +1,39 @@
+```mermaid
+flowchart TD
+
+subgraph group_catalog["Playlist catalog"]
+  node_catalog_data["Playlist and song data<br/>[data.ts]"]
+  node_palette["Playlist colors<br/>[colors.ts]"]
+  node_playlist_api["Playlist info API"]
+end
+
+subgraph group_playback["Playback experience"]
+  node_play_button["Playlist play button<br/>[CardPlayButton.jsx]"]
+  node_player_state["Player state<br/>[playerStore.js]"]
+  node_audio_player["Audio player and controls<br/>[Player.jsx]"]
+  node_slider["Playback sliders<br/>[Slider.tsx]"]
+end
+
+node_listener(("Listener"))
+node_audio_files["Local music files"]
+
+node_catalog_data -->|"uses colors"| node_palette
+node_playlist_api -->|"reads catalog"| node_catalog_data
+node_listener -.->|"selects playlist"| node_play_button
+node_play_button -->|"fetches details"| node_playlist_api
+node_play_button -->|"sets selection"| node_player_state
+node_audio_player -->|"reads and updates"| node_player_state
+node_audio_player -->|"renders controls"| node_slider
+node_audio_player -.->|"plays tracks"| node_audio_files
+```
+
+
 # Astro Starter Kit: Basics
 
 ```sh
 npm create astro@latest -- --template basics
 ```
+
 
 [![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
 [![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
@@ -49,34 +80,6 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
-```mermaid
-flowchart TD
-
-subgraph group_catalog["Playlist catalog"]
-  node_catalog_data["Playlist and song data<br/>[data.ts]"]
-  node_palette["Playlist colors<br/>[colors.ts]"]
-  node_playlist_api["Playlist info API"]
-end
-
-subgraph group_playback["Playback experience"]
-  node_play_button["Playlist play button<br/>[CardPlayButton.jsx]"]
-  node_player_state["Player state<br/>[playerStore.js]"]
-  node_audio_player["Audio player and controls<br/>[Player.jsx]"]
-  node_slider["Playback sliders<br/>[Slider.tsx]"]
-end
-
-node_listener(("Listener"))
-node_audio_files["Local music files"]
-
-node_catalog_data -->|"uses colors"| node_palette
-node_playlist_api -->|"reads catalog"| node_catalog_data
-node_listener -.->|"selects playlist"| node_play_button
-node_play_button -->|"fetches details"| node_playlist_api
-node_play_button -->|"sets selection"| node_player_state
-node_audio_player -->|"reads and updates"| node_player_state
-node_audio_player -->|"renders controls"| node_slider
-node_audio_player -.->|"plays tracks"| node_audio_files
-```
 
 ## 👀 Want to learn more?
 
